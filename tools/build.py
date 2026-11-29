@@ -5,8 +5,9 @@ article.md 头部是 front matter（--- 包裹的 key: value），正文是 Mark
 必填：title, date(YYYY-MM-DD)。可选：summary, cover(相对 img/ 路径), original(公众号原文链接),
 updated(YYYY-MM-DD 或 ISO 时间，改稿时填，用于 dateModified)。
 
-SEO：每页 canonical / og / twitter / JSON-LD（文章 BlogPosting，首页 WebSite+Blog），
-RSS /feed.xml（全文），sitemap.xml（含 lastmod 与 image 扩展），IndexNow key 文件。
+SEO：每页 canonical / og / twitter（有图时含与 og:image:alt 一致的 twitter:image:alt）/
+JSON-LD（文章 Article+BlogPosting 与 BreadcrumbList，首页 WebSite+Blog），
+RSS /feed.xml（全文），sitemap.xml（含 lastmod、image 与 image:title），IndexNow key 文件。
 
 构建时为正文图和封面生成 720w / 1080w WebP（只缩小不放大，原 JPG/PNG 保留作回退），
 文章页用 <picture>，首图与列表首张封面优先加载。OG / Twitter / JSON-LD / sitemap / RSS enclosure
@@ -27,6 +28,7 @@ SITE = ROOT / "site"
 BASE = "https://blog.readcine.com"
 SITE_NAME = "观影导览"
 SITE_DESC = "观影导览：新片观影指南、IMAX 等影厅制式选择、选角新闻解读与电影奖项盘点，公众号「观影导览」文章存档。"
+NOT_FOUND_DESC = "页面不存在。你访问的地址没有对应文章，可以从文章列表继续浏览。"
 ICP = "湘ICP备2026041550号-1"
 ASSET_VER = "20261127-ipad"
 TZ = ZoneInfo("Asia/Shanghai")
@@ -163,15 +165,23 @@ def abs_attr_urls(fragment: str, base_url: str) -> str:
     return re.sub(r'\b(src|srcset)="([^"]+)"', repl, fragment)
 
 
-def page(title, desc, canonical, body, og_image=None, og_type="website", extra_head="", robots="index,follow,max-image-preview:large"):
+def page(title, desc, canonical, body, og_image=None, og_type="website", extra_head="", robots="index,follow,max-image-preview:large", twitter_card="summary_large_image"):
     e = html.escape
     og = ""
     if og_image:
         url, size = og_image
+        image_alt = title
         og += f'<meta property="og:image" content="{e(url)}">\n'
         if size:
             og += f'<meta property="og:image:width" content="{size[0]}">\n<meta property="og:image:height" content="{size[1]}">\n'
-        og += f'<meta property="og:image:alt" content="{e(title)}">\n<meta name="twitter:image" content="{e(url)}">\n'
+        og += (
+            f'<meta property="og:image:alt" content="{e(image_alt)}">\n'
+            f'<meta name="twitter:image" content="{e(url)}">\n'
+            f'<meta name="twitter:image:alt" content="{e(image_alt)}">\n'
+        )
+    # canonical 为空时同时省掉 canonical 与 og:url，避免 404 指到首页
+    canonical_tag = f'<link rel="canonical" href="{e(canonical)}">\n' if canonical else ""
+    og_url_tag = f'<meta property="og:url" content="{e(canonical)}">\n' if canonical else ""
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -180,26 +190,24 @@ def page(title, desc, canonical, body, og_image=None, og_type="website", extra_h
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{e(canonical)}">
-<link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{BASE}/feed.xml">
+{canonical_tag}<link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{BASE}/feed.xml">
 <meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{e(canonical)}">
-<meta name="twitter:card" content="summary_large_image">
+{og_url_tag}<meta name="twitter:card" content="{e(twitter_card)}">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 {og}{extra_head}<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/assets/icon.png">
-<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="icon" href="/assets/icon.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="/assets/icon.png" type="image/png" sizes="180x180">
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_VER}">
 </head>
 <body>
 <header class="top"><div class="top__in">
-<a class="brand" href="/"><img class="brand__icon" src="/assets/icon.png" width="36" height="36" alt=""><span>{SITE_NAME}</span></a>
+<a class="brand" href="/"><img class="brand__icon" src="/assets/icon.png" width="36" height="36" alt="{SITE_NAME}"><span>{SITE_NAME}</span></a>
 <a class="iconbtn" href="https://readcine.com/" aria-label="返回 ReadCine 首页" title="返回 ReadCine 首页"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/></svg></a>
 </div></header>
 {body}
@@ -259,6 +267,20 @@ def build():
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
             die(f"slug 只能小写字母数字和连字符：{slug}")
         refs = re.findall(r"!\[[^\]]*\]\(([^)\s]+)", body) + re.findall(r'<img[^>]+src="([^"]+)"', body)
+        image_alts = {}
+        for alt, ref in re.findall(r"!\[([^\]]*)\]\(([^)\s]+)", body):
+            alt = alt.strip()
+            if ref not in image_alts or (not image_alts[ref] and alt):
+                image_alts[ref] = alt
+        for tag in re.findall(r"<img\b[^>]*>", body):
+            src_m = re.search(r'\bsrc="([^"]+)"', tag)
+            if not src_m:
+                continue
+            alt_m = re.search(r'\balt="([^"]*)"', tag)
+            alt = alt_m.group(1).strip() if alt_m else ""
+            ref = src_m.group(1)
+            if ref not in image_alts or (not image_alts[ref] and alt):
+                image_alts[ref] = alt
         for ref in refs:
             if ref.startswith(("http://", "https://")):
                 die(f"{slug} 正文引用了外链图片 {ref}，请下载到 img/")
@@ -292,6 +314,7 @@ def build():
         meta["published"] = iso(meta["date"])
         meta["modified"] = iso(meta["updated"]) if meta.get("updated") else meta["published"]
         meta["images"] = list(dict.fromkeys(([meta["cover"]] if meta.get("cover") else []) + refs))
+        meta["image_alts"] = image_alts
         arts.append((meta, slug, h, d, var_map))
 
     arts.sort(key=lambda a: (a[0]["date"], a[1]), reverse=True)
@@ -318,7 +341,7 @@ def build():
         url = f"{BASE}/{slug}/"
         og_img = (f"{url}{meta['cover']}", img_size(d / meta["cover"])) if meta.get("cover") else None
         ld = {
-            "@context": "https://schema.org", "@type": "BlogPosting",
+            "@context": "https://schema.org", "@type": ["Article", "BlogPosting"],
             "headline": meta["title"], "description": meta["summary"],
             "image": [f"{url}{im}" for im in meta["images"]] or [LOGO],
             "datePublished": meta["published"], "dateModified": meta["modified"],
@@ -386,12 +409,39 @@ def build():
                              "image": f"{BASE}/{s}/{m['cover']}" if m.get("cover") else LOGO,
                              "author": {"@type": "Organization", "name": SITE_NAME}} for m, s, *_ in arts]}
     (SITE / "index.html").write_text(page(f"{SITE_NAME} · 新片观影指南与电影资讯解读", SITE_DESC, BASE + "/", body, first, "website", jsonld(site_ld) + jsonld(blog_ld)), encoding="utf-8")
-    (SITE / "404.html").write_text(page(f"页面不存在 · {SITE_NAME}", SITE_DESC, BASE + "/", '<main class="wrap"><section class="hero"><h1>页面不存在</h1></section><a class="pill" href="/">← 全部文章</a></main>', robots="noindex"), encoding="utf-8")
+    not_found_items = "\n".join(f'<li><a href="/{s}/">{e(m["title"])}</a></li>' for m, s, *_ in arts)
+    not_found_body = f"""<main class="wrap">
+<section class="hero"><h1>页面不存在</h1></section>
+<p>你访问的页面不存在，或链接已经失效。</p>
+<nav class="prose" aria-label="全部文章"><ul>
+{not_found_items}
+</ul></nav>
+<p class="back"><a class="pill" href="/">← 全部文章</a></p>
+</main>"""
+    icon_size = img_size(SITE / "assets" / "icon.png") or (180, 180)
+    # 404：noindex；不设指向首页的 canonical/og:url；站点图标用 summary，不用 summary_large_image
+    (SITE / "404.html").write_text(page(
+        f"页面不存在 · {SITE_NAME}", NOT_FOUND_DESC, None, not_found_body,
+        (LOGO, icon_size), "website", robots="noindex", twitter_card="summary",
+    ), encoding="utf-8")
 
-    # sitemap（含 image 扩展，仍指向原 JPG/PNG）
+    # sitemap（含 image 扩展与 image:title，仍指向原 JPG/PNG）
+    def image_title(meta, rel):
+        alt = (meta.get("image_alts") or {}).get(rel, "").strip()
+        return alt or meta["title"]
+
+    def xml_text(s):
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
     urls = [f"  <url><loc>{BASE}/</loc><lastmod>{latest}</lastmod></url>"]
     for m, s, *_ in arts:
-        imgs = "".join(f"<image:image><image:loc>{BASE}/{s}/{im}</image:loc></image:image>" for im in m["images"])
+        imgs = "".join(
+            "<image:image>"
+            f"<image:loc>{xml_text(f'{BASE}/{s}/{im}')}</image:loc>"
+            f"<image:title>{xml_text(image_title(m, im))}</image:title>"
+            "</image:image>"
+            for im in m["images"]
+        )
         urls.append(f"  <url><loc>{BASE}/{s}/</loc><lastmod>{m['modified']}</lastmod>{imgs}</url>")
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
