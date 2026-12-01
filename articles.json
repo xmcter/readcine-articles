@@ -1,5 +1,53 @@
 [
  {
+  "slug": "sight-sound-top50-2026",
+  "title": "《视与听》2026 年度 50 佳：李沧东《可能的爱》排第五",
+  "date": "2026-11-30",
+  "url": "https://blog.readcine.com/sight-sound-top50-2026/"
+ },
+ {
+  "slug": "sight-sound-directors100",
+  "title": "《视与听》影史百大·导演版：《花样年华》排第九",
+  "date": "2026-11-30",
+  "url": "https://blog.readcine.com/sight-sound-directors100/"
+ },
+ {
+  "slug": "online-roundup-20261130",
+  "title": "《白色蜗牛》《逝去的孩子》等 3 部新片已上线",
+  "date": "2026-11-30",
+  "url": "https://blog.readcine.com/online-roundup-20261130/"
+ },
+ {
+  "slug": "wsj-top10-2026",
+  "title": "《华尔街日报》2026 年度十佳：好莱坞回暖",
+  "date": "2026-11-29",
+  "url": "https://blog.readcine.com/wsj-top10-2026/"
+ },
+ {
+  "slug": "whalefall",
+  "title": "即将上线：《鲸落》",
+  "date": "2026-11-29",
+  "url": "https://blog.readcine.com/whalefall/"
+ },
+ {
+  "slug": "drishyam3",
+  "title": "新片导览：《误杀瞒天记3》",
+  "date": "2026-11-29",
+  "url": "https://blog.readcine.com/drishyam3/"
+ },
+ {
+  "slug": "special-family",
+  "title": "《特殊家世》已上线：入围柏林主竞赛的德国片",
+  "date": "2026-11-28",
+  "url": "https://blog.readcine.com/special-family/"
+ },
+ {
+  "slug": "cliff-booth",
+  "title": "《好莱坞往事2》：昆汀编剧，芬奇导演",
+  "date": "2026-11-28",
+  "url": "https://blog.readcine.com/cliff-booth/"
+ },
+ {
   "slug": "china-climate-factors",
   "title": "一个地方的冷暖，到底由什么决定",
   "date": "2026-11-28",
@@ -10,6 +58,48 @@
   "title": "长沙的气候：冬天的湿冷和夏天的酷热，都是怎么来的",
   "date": "2026-11-28",
   "url": "https://blog.readcine.com/changsha-climate/"
+ },
+ {
+  "slug": "cahiers-top10-2026",
+  "title": "《电影手册》2026年度十佳｜《主谋》《不完美的完美》《希望》已上线",
+  "date": "2026-11-27",
+  "url": "https://blog.readcine.com/cahiers-top10-2026/"
+ },
+ {
+  "slug": "by-any-means",
+  "title": "《不择手段》｜即将上线流媒体",
+  "date": "2026-11-27",
+  "url": "https://blog.readcine.com/by-any-means/"
+ },
+ {
+  "slug": "now-streaming-20261126",
+  "title": "《异梦》《黑牢城》等7部新片｜已上线流媒体",
+  "date": "2026-11-26",
+  "url": "https://blog.readcine.com/now-streaming-20261126/"
+ },
+ {
+  "slug": "coming-streaming-20261126",
+  "title": "《悲伤街区》《我要你的性》等6部新片｜即将上线流媒体",
+  "date": "2026-11-26",
+  "url": "https://blog.readcine.com/coming-streaming-20261126/"
+ },
+ {
+  "slug": "streaming-dates-20261125",
+  "title": "《故土》《蝙蝠侠：骑士陨落》等 7 部流媒体新片即将上线",
+  "date": "2026-11-25",
+  "url": "https://blog.readcine.com/streaming-dates-20261125/"
+ },
+ {
+  "slug": "streaming-available-20261125",
+  "title": "《峡湾》《社交清算》等 5 部流媒体新片已上线",
+  "date": "2026-11-25",
+  "url": "https://blog.readcine.com/streaming-available-20261125/"
+ },
+ {
+  "slug": "newfilms-20261124",
+  "title": "新片上线：《替子道歉》、《长空匿迹》、《忘却之岛》、《街头霸王》、《摩托GP大电影：极速传承》、《多萝西》",
+  "date": "2026-11-24",
+  "url": "https://blog.readcine.com/newfilms-20261124/"
  },
  {
   "slug": "dune3-cinema-guide",
@@ -28,5 +118,65 @@
   "title": "大陆电影在金马奖：获奖影片、导演和演员盘点",
   "date": "2026-11-23",
   "url": "https://blog.readcine.com/goldenhorse-mainland/"
+ },
+ {
+  "slug": "goldenhorse-63",
+  "title": "第63届金马奖揭晓：《善男信女》拿下最佳剧情片",
+  "date": "2026-11-23",
+  "url": "https://blog.readcine.com/goldenhorse-63/"
+ },
+ {
+  "slug": "queen-at-sea",
+  "title": "新片已上线：《茫然女王》",
+  "date": "2026-11-22",
+  "url": "https://blog.readcine.com/queen-at-sea/"
+ },
+ {
+  "slug": "fjord",
+  "title": "新片已上线：《峡湾》",
+  "date": "2026-11-22",
+  "url": "https://blog.readcine.com/fjord/"
+ },
+ {
+  "slug": "bad-beast",
+  "title": "新片已上线：《坏兽》",
+  "date": "2026-11-22",
+  "url": "https://blog.readcine.com/bad-beast/"
+ },
+ {
+  "slug": "weekly-20261121-online",
+  "title": "本周新片已上线：《悲伤女孩》、《我的妻子哭了》、《蚊子帮的夏天》、《童话继姐妹》、《仲夏惊魂夜》、《完美说谎者》、《猫鼬》、《天才谋杀法》",
+  "date": "2026-11-21",
+  "url": "https://blog.readcine.com/weekly-20261121-online/"
+ },
+ {
+  "slug": "weekly-20261121-coming",
+  "title": "即将上线：《阿姆齐亚·金的对手们》、《误杀瞒天记3》、《大脚野人日落》等11部",
+  "date": "2026-11-21",
+  "url": "https://blog.readcine.com/weekly-20261121-coming/"
+ },
+ {
+  "slug": "digest-20261118",
+  "title": "今日新片已上线：《瓦利斯岛的歌谣》、《温柔的怪物》、《马登》、《警督巴比塔・辛格》、《多萝西娅》",
+  "date": "2026-11-18",
+  "url": "https://blog.readcine.com/digest-20261118/"
+ },
+ {
+  "slug": "digest-20261117",
+  "title": "今日新片已上线：《向往的冒险》、《裸金》",
+  "date": "2026-11-17",
+  "url": "https://blog.readcine.com/digest-20261117/"
+ },
+ {
+  "slug": "newfilms-20261110",
+  "title": "今日新片出源：《黑球》、《懦夫》、《八仙》、《生化危机》",
+  "date": "2026-11-10",
+  "url": "https://blog.readcine.com/newfilms-20261110/"
+ },
+ {
+  "slug": "newfilms-20261108",
+  "title": "本周新片出源：《可能的爱情》、《黑牢城》、《奥德赛》、《橡树街的尽头》",
+  "date": "2026-11-08",
+  "url": "https://blog.readcine.com/newfilms-20261108/"
  }
 ]
