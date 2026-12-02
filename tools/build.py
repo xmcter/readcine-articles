@@ -204,6 +204,7 @@ def page(title, desc, canonical, body, og_image=None, og_type="website", extra_h
 <link rel="icon" href="/assets/icon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="/assets/icon.png" type="image/png" sizes="180x180">
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_VER}">
+<script defer src="https://stats.readcine.com/script.js" data-website-id="3bf884c8-888f-4788-bedf-05a3fb4d752b"></script>
 </head>
 <body>
 <header class="top"><div class="top__in">
